@@ -1,0 +1,1060 @@
+/* ==================================================
+   1. GLOBAL STYLE & COLOR PALETTE
+   Variabel warna dan pengaturan dasar seluruh halaman
+================================================== */
+:root {
+    --background: #fbf6f3;
+    --surface: #fffaf8;
+    --pink: #d99eaa;
+    --pink-dark: #b97687;
+    --pink-light: #f3dce1;
+    --sage: #879982;
+    --sage-dark: #536b58;
+    --text: #453b3d;
+    --muted: #897d7e;
+    --border: #eadfe0;
+    --white: #ffffff;
+    --shadow: 0 12px 35px rgba(132, 91, 101, 0.10);
+}
+
+/* Reset margin, padding, dan ukuran elemen */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Pengaturan scroll dan posisi saat menuju section */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+/* Pengaturan dasar teks dan latar belakang halaman */
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* Pengaturan umum gambar, tautan, dan tombol */
+img {
+    display: block;
+    width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+/* Jarak atas dan bawah setiap section */
+.section {
+    padding: 100px 8%;
+}
+
+
+/* ==================================================
+   2. NAVBAR
+   Navigasi utama dan menu versi mobile
+================================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(255, 250, 248, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(234, 223, 224, 0.8);
+}
+
+.nav-container {
+    max-width: 1200px;
+    min-height: 76px;
+    margin: auto;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo portfolio */
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.logo span {
+    color: var(--pink-dark);
+}
+
+/* Daftar menu navigasi */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    list-style: none;
+}
+
+.nav-menu a {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+/* Warna menu saat diarahkan atau sedang aktif */
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--pink-dark);
+}
+
+/* Tombol hamburger yang tampil pada layar kecil */
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--pink-dark);
+    font-size: 1.7rem;
+    cursor: pointer;
+}
+
+
+/* ==================================================
+   3. HOME / HERO SECTION
+   Bagian pembuka yang berisi perkenalan singkat
+================================================== */
+.hero {
+    position: relative;
+    min-height: 650px;
+    padding: 85px 8% 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(243, 220, 225, 0.65), transparent 25%),
+        radial-gradient(circle at 90% 80%, rgba(215, 225, 211, 0.45), transparent 24%),
+        var(--background);
+}
+
+/* Hiasan bunga pada latar hero */
+.hero::before,
+.hero::after {
+    position: absolute;
+    color: rgba(185, 118, 135, 0.13);
+    font-family: serif;
+    pointer-events: none;
+}
+
+.hero::before {
+    content: '✿';
+    top: 65px;
+    left: 4%;
+    font-size: 5rem;
+    transform: rotate(-18deg);
+}
+
+.hero::after {
+    content: '❀';
+    right: 5%;
+    bottom: 65px;
+    font-size: 6rem;
+    transform: rotate(18deg);
+}
+
+/* Susunan teks perkenalan dan foto profil */
+.hero-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.hero-content {
+    max-width: 590px;
+}
+
+/* Teks kecil di atas judul section */
+.hero-subtitle,
+.section-subtitle {
+    display: inline-block;
+    color: var(--sage-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Judul utama pada hero */
+.hero h1 {
+    margin: 18px 0 5px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.15;
+    font-weight: 600;
+}
+
+.hero h1 span {
+    color: var(--pink-dark);
+    font-style: italic;
+}
+
+/* Subjudul dan deskripsi perkenalan */
+.hero h2 {
+    color: var(--sage-dark);
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.hero-description {
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.hero-description strong {
+    color: var(--pink-dark);
+    font-weight: 600;
+}
+
+/* Tombol pada bagian hero */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Style dasar semua tombol */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 23px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Tombol utama berwarna pink */
+.btn-primary {
+    color: var(--white);
+    background: var(--pink-dark);
+    box-shadow: 0 7px 18px rgba(185, 118, 135, 0.2);
+}
+
+.btn-primary:hover {
+    background: #a96577;
+    box-shadow: 0 10px 22px rgba(185, 118, 135, 0.27);
+}
+
+/* Tombol sekunder dengan garis sage */
+.btn-secondary {
+    color: var(--sage-dark);
+    background: transparent;
+    border-color: #b7c4b3;
+}
+
+.btn-secondary:hover {
+    background: #edf1eb;
+}
+
+
+/* ==================================================
+   4. HERO PROFILE IMAGE
+   Foto profil, bingkai, dan dekorasi bunga
+================================================== */
+.hero-image {
+    position: relative;
+    width: min(100%, 370px);
+    margin: auto;
+}
+
+.profile-frame {
+    width: 100%;
+    aspect-ratio: 0.82;
+    overflow: hidden;
+    border: 9px solid rgba(255, 250, 248, 0.9);
+    border-radius: 48% 48% 25px 25px;
+    background: var(--pink-light);
+    box-shadow: var(--shadow);
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Dekorasi bunga di sekitar foto */
+.flower-decoration {
+    position: absolute;
+    z-index: 2;
+    color: var(--pink-dark);
+    text-shadow: 0 5px 15px rgba(185, 118, 135, 0.15);
+    animation: flowerFloat 4s ease-in-out infinite;
+}
+
+.flower-one {
+    top: 8%;
+    left: -35px;
+    font-size: 3.2rem;
+}
+
+.flower-two {
+    top: 42%;
+    right: -40px;
+    color: var(--sage);
+    font-size: 3.5rem;
+    animation-delay: 1s;
+}
+
+.flower-three {
+    right: 10%;
+    bottom: -32px;
+    font-size: 2.7rem;
+    animation-delay: 2s;
+}
+
+/* Keterangan di bawah foto profil */
+.image-caption {
+    margin-top: 17px;
+    text-align: center;
+    color: var(--muted);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+.image-caption span {
+    color: var(--pink-dark);
+}
+
+/* Kalimat dekoratif di bawah area hero */
+.hero-bottom-decoration {
+    position: relative;
+    z-index: 1;
+    margin-top: 65px;
+    text-align: center;
+    color: var(--sage-dark);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+/* Animasi gerakan bunga naik-turun */
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(8deg);
+    }
+}
+
+
+/* ==================================================
+   5. SECTION HEADING
+   Style judul dan deskripsi pembuka setiap section
+================================================== */
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-heading h2,
+.contact h2 {
+    margin: 10px 0 12px;
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    font-weight: 600;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+
+/* ==================================================
+   6. ABOUT SECTION
+   Informasi singkat tentang diri dan pendidikan
+================================================== */
+.about {
+    background: var(--surface);
+}
+
+.about-container {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 65px;
+}
+
+/* Gambar pada bagian About Me */
+.about-image {
+    position: relative;
+    max-width: 390px;
+}
+
+.about-image img {
+    height: 440px;
+    object-fit: cover;
+    border-radius: 48% 48% 20px 20px;
+    box-shadow: var(--shadow);
+}
+
+.about-image-decoration {
+    position: absolute;
+    right: -25px;
+    bottom: 15px;
+    color: var(--pink-dark);
+    font-size: 4rem;
+}
+
+/* Teks profil */
+.about-content h3 {
+    margin-bottom: 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+}
+
+.about-content h3 span {
+    color: var(--pink-dark);
+}
+
+.about-content > p {
+    margin-bottom: 15px;
+    color: var(--muted);
+    font-size: 0.94rem;
+}
+
+/* Kotak informasi singkat seperti nama dan minat */
+.about-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.info-item {
+    padding: 13px 15px;
+    border-left: 3px solid var(--pink);
+    border-radius: 0 10px 10px 0;
+    background: #fbf2f2;
+}
+
+.info-item span,
+.info-item strong {
+    display: block;
+}
+
+.info-item span {
+    margin-bottom: 3px;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.info-item strong {
+    color: var(--text);
+    font-size: 0.85rem;
+}
+
+/* ================================
+   EDUCATION SECTION
+================================ */
+
+/* Area utama Education */
+.education {
+    background: var(--surface);
+}
+
+/* Container riwayat pendidikan */
+.education-history {
+    max-width: 750px;
+    margin: 40px auto 0;
+    padding: 30px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+/* Timeline pendidikan */
+.education-timeline {
+    position: relative;
+    padding-left: 25px;
+}
+
+/* Garis vertikal timeline */
+.education-timeline::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    bottom: 15px;
+    left: 5px;
+    width: 2px;
+    background: var(--pink-light);
+}
+
+/* Setiap item pendidikan */
+.education-item {
+    position: relative;
+    padding-bottom: 30px;
+}
+
+/* Menghilangkan jarak pada item terakhir */
+.education-item:last-child {
+    padding-bottom: 0;
+}
+
+/* Titik timeline */
+.education-dot {
+    position: absolute;
+    top: 6px;
+    left: -25px;
+    width: 12px;
+    height: 12px;
+    border: 3px solid var(--pink-dark);
+    border-radius: 50%;
+    background: var(--surface);
+}
+
+/* Tahun pendidikan */
+.education-year {
+    color: var(--sage-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+/* Nama jenjang pendidikan */
+.education-details h4 {
+    margin: 3px 0;
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+}
+
+/* Nama sekolah atau universitas */
+.education-details p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+/* Tampilan Education di layar mobile */
+@media (max-width: 650px) {
+    .education-history {
+        padding: 25px 20px;
+        margin-top: 30px;
+    }
+
+    .education-details h4 {
+        font-size: 1rem;
+    }
+
+    .education-details p {
+        font-size: 0.82rem;
+    }
+}
+
+
+/* ==================================================
+   7. SKILLS SECTION
+   Kartu daftar kemampuan dan teknologi
+================================================== */
+.skills {
+    background:
+        radial-gradient(circle at 100% 10%, rgba(243, 220, 225, 0.45), transparent 25%),
+        var(--background);
+}
+
+.skills-container {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.skill-card {
+    padding: 30px 22px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 7px 22px rgba(132, 91, 101, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek hover pada kartu skill */
+.skill-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.skill-icon {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 2rem;
+}
+
+.skill-card h3 {
+    margin-bottom: 7px;
+    color: var(--pink-dark);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+
+/* ==================================================
+   8. PROJECTS SECTION
+   Kartu proyek, gambar, kategori, dan tautan
+================================================== */
+.projects {
+    background: var(--surface);
+}
+
+.projects-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: 0 8px 25px rgba(132, 91, 101, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek hover pada kartu proyek */
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+/* Area gambar proyek */
+.project-image {
+    height: 210px;
+    overflow: hidden;
+    background: var(--pink-light);
+}
+
+.project-image img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Efek zoom gambar saat kartu diarahkan */
+.project-card:hover .project-image img {
+    transform: scale(1.05);
+}
+
+/* Isi kartu proyek */
+.project-content {
+    padding: 23px;
+}
+
+.project-category {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    color: var(--sage-dark);
+    background: #edf1eb;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.project-content h3 {
+    margin-bottom: 9px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+}
+
+.project-content p {
+    min-height: 95px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* Tautan menuju website atau source code proyek */
+.project-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--pink-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.project-link:hover {
+    color: var(--sage-dark);
+}
+
+
+/* ==================================================
+   9. CONTACT SECTION
+   Tombol email dan tautan media sosial
+================================================== */
+.contact {
+    padding-top: 90px;
+    padding-bottom: 90px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.7), transparent 25%),
+        #f3e5e6;
+}
+
+.contact-container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.contact h2 {
+    margin-top: 12px;
+}
+
+.contact-container > p {
+    margin: 0 auto 25px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Label Email Me dan tombol Say Hello */
+.contact-email {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.contact-email span {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Menjaga tombol email tetap menggunakan style tombol utama */
+.contact-email a.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    text-decoration: none;
+}
+
+/* Tautan GitHub, LinkedIn, dan Instagram */
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.social-links a {
+    color: var(--sage-dark);
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--pink-dark);
+}
+
+
+/* ==================================================
+   10. FOOTER
+   Bagian penutup di bawah halaman portfolio
+================================================== */
+.footer {
+    padding: 23px 8%;
+    text-align: center;
+    background: #fffaf8;
+    border-top: 1px solid var(--border);
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.footer p + p {
+    margin-top: 4px;
+    font-size: 0.72rem;
+}
+
+.footer span {
+    color: var(--pink-dark);
+}
+
+
+/* ==================================================
+   11. SCROLL REVEAL
+   Animasi elemen ketika masuk ke area layar
+================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==================================================
+   12. RESPONSIVE: TABLET
+   Penyesuaian layout untuk layar maksimal 900px
+================================================== */
+@media (max-width: 900px) {
+    .section {
+        padding: 85px 6%;
+    }
+
+    .nav-container {
+        padding: 0 6%;
+    }
+
+    .hero {
+        padding-right: 6%;
+        padding-left: 6%;
+    }
+
+    .hero-container {
+        gap: 35px;
+    }
+
+    .hero-image {
+        width: min(100%, 310px);
+    }
+
+    .about-container {
+        gap: 40px;
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ==================================================
+   13. RESPONSIVE: MOBILE
+   Penyesuaian navigasi dan section untuk layar kecil
+================================================== */
+@media (max-width: 650px) {
+    html {
+        scroll-padding-top: 75px;
+    }
+
+    .nav-container {
+        min-height: 68px;
+    }
+
+    /* Tampilkan tombol hamburger dan sembunyikan menu awal */
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 6% 18px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 20px rgba(132, 91, 101, 0.08);
+    }
+
+    /* Menu ditampilkan ketika class active ditambahkan oleh JavaScript */
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu li a {
+        display: block;
+        padding: 11px 0;
+    }
+
+    /* Hero berubah menjadi satu kolom */
+    .hero {
+        min-height: auto;
+        padding-top: 65px;
+        padding-bottom: 45px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        text-align: center;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.8rem, 12vw, 4rem);
+    }
+
+    .hero h2 {
+        font-size: 1.15rem;
+    }
+
+    .hero-description {
+        margin-right: auto;
+        margin-left: auto;
+        font-size: 0.92rem;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: min(75%, 290px);
+    }
+
+    .hero-bottom-decoration {
+        margin-top: 55px;
+    }
+
+    /* Mengurangi jarak section pada layar mobile */
+    .section {
+        padding: 75px 6%;
+    }
+
+    .section-heading {
+        margin-bottom: 38px;
+    }
+
+    /* About berubah menjadi satu kolom */
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .about-image {
+        width: 80%;
+        margin: auto;
+    }
+
+    .about-image img {
+        height: 350px;
+    }
+
+    .about-content {
+        text-align: center;
+    }
+
+    .about-info {
+        text-align: left;
+    }
+
+    /* Skills menggunakan dua kolom */
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .skill-card {
+        padding: 24px 13px;
+    }
+
+    /* Project ditampilkan satu kolom */
+    .projects-container {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+    }
+
+    .project-content p {
+        min-height: auto;
+    }
+}
+
+
+/* ==================================================
+   14. RESPONSIVE: SMALL MOBILE
+   Penyesuaian untuk layar sangat kecil
+================================================== */
+@media (max-width: 380px) {
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 240px;
+    }
+
+    .about-info {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==================================================
+   15. ACCESSIBILITY
+   Mengurangi animasi jika pengguna mengaktifkan preferensi
+================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
