@@ -486,6 +486,11 @@ button {
     font-size: 0.85rem;
 }
 
+/* Jarak antara About Info dan paragraf perkenalan */
+.about-info {
+    margin-bottom: 25px;
+}
+
 /* ================================
    EDUCATION SECTION
 ================================ */
